@@ -3,7 +3,12 @@
 import streamlit as st
 
 from agent import run_agent_turn
+from db import DB_PATH
+from seed import seed_database
 from tools import cancel_order, confirm_order, prepare_order
+
+if not DB_PATH.exists():
+    seed_database()
 
 TRY_ASKING = [
     "Find me organic honey under $20 with 4.5+ rating",
